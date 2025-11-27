@@ -2,10 +2,16 @@
 #include <array>
 #include <string>
 #include <set>
+#include <fstream>
+#define FILE_NAME "./results.txt"
 
 using std::cout, std::cin, std::endl;
 
+int hash(std::string);
+
 int main() {
+
+    std::ofstream out;
     std::array<int, 3000> data{};
     std::set<std::string> initial_keys;
     std::string letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -27,14 +33,17 @@ int main() {
 
     cout << "Количество ключей: " << initial_keys.size() << endl;
 
+    out.open(FILE_NAME);
+    if (out.is_open()) {
+        for (std::string s : initial_keys) {
+            out << hash(s) << endl;
+        }
 
-    //
-    // for (int i = 0; i < 3000; ++i) {
-    //
-    // }
+    }
+    out.close();
 }
 
-int hash(const std::string &key) {
-    return static_cast<int>(key[1]) + static_cast<int>(key[2]) + static_cast<int>(key[3]) + static_cast<int>(key[4]) +
-           static_cast<int>(key[5]) + static_cast<int>(key[6]);
+int hash(std::string key) {
+    return (static_cast<int>(key[0]) + static_cast<int>(key[1]) + static_cast<int>(key[2]) + static_cast<int>(key[3]) +
+           static_cast<int>(key[4]) + static_cast<int>(key[5]) - 322) * 34;
 }
